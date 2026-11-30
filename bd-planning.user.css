@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         B&D Werkplaatsplanning
 @namespace    bdprocess-pvl
-@version      1.0.31
+@version      1.0.32
 @description  Centrale opmaak voor de B&D werkplaatsplanning
 @author       B&D Process Equipment
 @updateURL    https://raw.githubusercontent.com/websitebeheerbd-ship-it/bd-pvl-stylus/main/bd-planning.user.css
@@ -206,7 +206,7 @@
     /* 7. Achtergrondkleur volgens status.
        Afgerond (green), transport (blue/navy): lichtgroen.
        Eerste/laatste dag zonder die status: lichtrood. */
-    .calendar-grid .card-item-container.range:is(.first, .last):not(
+    .calendar-grid .card-item-container.range:is(.last):not(
         :has(> .status > .triangle:is(.green, .blue, .navy))
     ) {
         background-color: #ffe7e7 !important;
