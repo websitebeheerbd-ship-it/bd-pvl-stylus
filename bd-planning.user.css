@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         B&D Werkplaatsplanning
 @namespace    bdprocess-pvl
-@version      1.0.32
+@version      1.0.33
 @description  Centrale opmaak voor de B&D werkplaatsplanning
 @author       B&D Process Equipment
 @updateURL    https://raw.githubusercontent.com/websitebeheerbd-ship-it/bd-pvl-stylus/main/bd-planning.user.css
@@ -109,8 +109,19 @@
         text-align: center !important;
     }
 
+    .day-container.today {
+        background-color: #e3edff !important;
+        border-radius: 8px !important;
+    }
+
     .day-container.today .date {
+        background-color: #2563eb !important;
         color: #fff !important;
+    }
+
+    .day-container.today .day-name {
+        color: #1745a2 !important;
+        font-weight: 900 !important;
     }
 
     .day-container .day-name {
@@ -156,10 +167,11 @@
     }
 
     .calendar-grid .card-item-container {
-        --bd-priority-border: #cbd5e1;
+        --bd-priority-border: #a4afbd;
+        --bd-priority-width: 2px;
         position: relative !important;
         background: #ffffff !important;
-        border: 3px solid var(--bd-priority-border) !important;
+        border: var(--bd-priority-width) solid var(--bd-priority-border) !important;
         border-radius: 6px !important;
         box-shadow: 0 1px 3px rgba(0, 0, 0, .07) !important;
         box-sizing: border-box !important;
@@ -171,13 +183,15 @@
 
     /* 6. Randkleur volgens verborgen prioriteitslabel */
     .calendar-grid .card-item-container:has(.tag.color.multitone.orange) {
-        --bd-priority-border: var(--orange-color, #f59e0b);
+        --bd-priority-border: #a4afbd;
     }
     .calendar-grid .card-item-container:has(.tag.color.multitone.ruby) {
-        --bd-priority-border: var(--ruby-color, #e11d48);
+        --bd-priority-border: #d7193f;
+        --bd-priority-width: 3px;
     }
     .calendar-grid .card-item-container:has(.tag.color.multitone.red) {
-        --bd-priority-border: var(--red-color, #ef4444);
+        --bd-priority-border: #d7193f;
+        --bd-priority-width: 3px;
     }
     .calendar-grid .card-item-container:has(.tag.color.multitone.pink) {
         --bd-priority-border: var(--pink-color, #ec4899);
@@ -205,11 +219,11 @@
 
     /* 7. Achtergrondkleur volgens status.
        Afgerond (green), transport (blue/navy): lichtgroen.
-       Eerste/laatste dag zonder die status: lichtrood. */
+       Laatste geplande werkdag zonder die status: lichtgeel. */
     .calendar-grid .card-item-container.range:is(.last):not(
         :has(> .status > .triangle:is(.green, .blue, .navy))
     ) {
-        background-color: #ffe7e7 !important;
+        background-color: #fff3c4 !important;
     }
 
     .calendar-grid .card-item-container:has(
@@ -314,13 +328,28 @@
         color: #2563eb !important;
     }
 
+    /* 9a. Rood vertrekdatumalarm: vervang het vlaggetje door ! */
+    .calendar-grid .card-item-wrapper > h3.red i {
+        display: none !important;
+    }
+
+    .calendar-grid .card-item-wrapper > h3.red::before {
+        content: "!" !important;
+        display: inline-block !important;
+        color: #c62828 !important;
+        font-size: 22px !important;
+        line-height: 1 !important;
+        font-weight: 900 !important;
+        flex-shrink: 0 !important;
+    }
+
     /* 10. Grote, driehoekige statusmarkering */
     .calendar-grid .card-item-container .status {
         position: absolute !important;
         top: 0 !important;
         right: 0 !important;
-        width: 26px !important;
-        height: 26px !important;
+        width: 32px !important;
+        height: 32px !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: visible !important;
@@ -335,10 +364,10 @@
         position: absolute !important;
         top: 0 !important;
         right: 0 !important;
-        width: 26px !important;
-        height: 26px !important;
-        min-width: 26px !important;
-        min-height: 26px !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
@@ -348,6 +377,11 @@
         visibility: visible !important;
         opacity: 1 !important;
         pointer-events: none !important;
+    }
+
+    /* Grijze statusdriehoek duidelijker maken als vPlan deze klasse gebruikt. */
+    .calendar-grid .card-item-container .status .triangle:is(.gray, .grey) {
+        background-color: #a4afbd !important;
     }
 
     /* 11. Afwezigheid */
@@ -392,7 +426,7 @@
 
     .calendar-grid .card-item-wrapper > h3 {
         position: absolute !important;
-        right: 30px !important;
+        right: 36px !important;
         top: 50% !important;
         transform: translateY(-50%) !important;
         display: flex !important;
@@ -409,8 +443,24 @@
 
     .calendar-grid .card-item-wrapper > div:has(> h1) {
         margin-right: auto !important;
-        max-width: calc(100% - 145px) !important;
+        max-width: calc(100% - 180px) !important;
         min-width: 0 !important;
+    }
+
+    /* 14a. Smallere kaarten: behoud ruimte voor het werkbonnummer. */
+    @container (max-width: 300px) {
+        .calendar-grid .card-item-wrapper > h3 {
+            font-size: 15px !important;
+            right: 28px !important;
+        }
+
+        .calendar-grid .card-item-wrapper > div:has(> h1) {
+            max-width: calc(100% - 152px) !important;
+        }
+
+        .calendar-grid .card-item-wrapper h1 {
+            font-size: 21px !important;
+        }
     }
 
     /* 15. Ruimte tussen werkbonkaarten */
@@ -421,6 +471,49 @@
     /* 16. Huidige CSS-zoom: 80% */
     #app {
         zoom: 80% !important;
+    }
+
+    /* 17. Vaste legenda bovenaan de planning (uitsluitend CSS).
+       De extra bovenruimte voorkomt dat de legenda de kolomkoppen bedekt.
+       Alleen actief op pagina's met een calendar-grid. */
+    #app:has(.calendar-grid) {
+        --bd-legend-height: 58px;
+        box-sizing: border-box !important;
+        padding-top: var(--bd-legend-height) !important;
+    }
+
+    #app:has(.calendar-grid)::before {
+        content: "RAND: grijs = normaal  |  rood = urgent     •     STATUSDRIEHOEK: grijs = gepland  |  oranje = in productie  |  groen = afgerond\A DATUM: rood ! = planning loopt uit  |  blauw = geen tijdsbuffer     •     ACHTERGROND: geel = laatste werkdag  |  groen = afgerond / transport" !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: var(--bd-legend-height) !important;
+        box-sizing: border-box !important;
+        display: grid !important;
+        align-content: center !important;
+        padding: 4px 12px !important;
+        background: #e6ecf5 !important;
+        color: #142747 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        font-family: inherit !important;
+        font-size: 16px !important;
+        font-weight: 750 !important;
+        line-height: 1.35 !important;
+        text-align: center !important;
+        white-space: pre-line !important;
+        z-index: 10000 !important;
+        pointer-events: none !important;
+    }
+
+    @media (max-width: 1200px) {
+        #app:has(.calendar-grid) {
+            --bd-legend-height: 88px;
+        }
+
+        #app:has(.calendar-grid)::before {
+            font-size: 14px !important;
+        }
     }
 }
 
