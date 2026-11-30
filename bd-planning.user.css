@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         B&D Werkplaatsplanning
 @namespace    bdprocess-pvl
-@version      1.0.33
+@version      1.0.34
 @description  Centrale opmaak voor de B&D werkplaatsplanning
 @author       B&D Process Equipment
 @updateURL    https://raw.githubusercontent.com/websitebeheerbd-ship-it/bd-pvl-stylus/main/bd-planning.user.css
@@ -473,46 +473,44 @@
         zoom: 80% !important;
     }
 
-    /* 17. Vaste legenda bovenaan de planning (uitsluitend CSS).
-       De extra bovenruimte voorkomt dat de legenda de kolomkoppen bedekt.
-       Alleen actief op pagina's met een calendar-grid. */
+    /* 17. Vaste visuele legenda (CSS met ingebouwde SVG).
+       Vier kolommen, twee rijen op brede schermen.
+       Geen JavaScript, externe afbeeldingen of extra netwerkverzoeken. */
     #app:has(.calendar-grid) {
-        --bd-legend-height: 58px;
+        --bd-legend-height: 72px;
+        --bd-legend-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221008%22%20height%3D%2268%22%20viewBox%3D%220%200%201008%2068%22%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22600%22%20fill%3D%22%23263449%22%3E%3Cg%20transform%3D%22translate%2814%208%29%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22%23fff%22%20stroke%3D%22%23a4afbd%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3ENormale%20urgentie%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%208%29%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7193f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EHoge%20urgentie%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28518%208%29%22%3E%3Cpath%20d%3D%22M0%200%20H21%20V21%20Z%22%20fill%3D%22%23ffab37%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EIn%20productie%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28770%208%29%22%3E%3Cpath%20d%3D%22M0%200%20H21%20V21%20Z%22%20fill%3D%22%23a4afbd%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EGepland%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2814%2038%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2216%22%20font-size%3D%2221%22%20font-weight%3D%22800%22%20fill%3D%22%23c62828%22%3E%21%3C%2Ftext%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EPlanning%20loopt%20uit%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%2038%29%22%3E%3Ctext%20x%3D%220%22%20y%3D%2216%22%20font-size%3D%2215%22%20font-weight%3D%22800%22%20fill%3D%22%232563eb%22%3E4%20dec%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%2216%22%3EGeen%20tijdsbuffer%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28518%2038%29%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22%23fff3c4%22%20stroke%3D%22%23d5b44c%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3ELaatste%20werkdag%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28770%2038%29%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22%23e2f5e5%22%20stroke%3D%22%2370bc88%22%2F%3E%3Cpath%20d%3D%22M12%202%20H19%20V9%20Z%22%20fill%3D%22%2322c78c%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EAfgerond%20%2F%20transport%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
         box-sizing: border-box !important;
         padding-top: var(--bd-legend-height) !important;
     }
 
     #app:has(.calendar-grid)::before {
-        content: "RAND: grijs = normaal  |  rood = urgent     •     STATUSDRIEHOEK: grijs = gepland  |  oranje = in productie  |  groen = afgerond\A DATUM: rood ! = planning loopt uit  |  blauw = geen tijdsbuffer     •     ACHTERGROND: geel = laatste werkdag  |  groen = afgerond / transport" !important;
+        content: "" !important;
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
         height: var(--bd-legend-height) !important;
         box-sizing: border-box !important;
-        display: grid !important;
-        align-content: center !important;
-        padding: 4px 12px !important;
-        background: #e6ecf5 !important;
-        color: #142747 !important;
-        border-bottom: 1px solid #cbd5e1 !important;
-        font-family: inherit !important;
-        font-size: 16px !important;
-        font-weight: 750 !important;
-        line-height: 1.35 !important;
-        text-align: center !important;
-        white-space: pre-line !important;
+        display: block !important;
+        background-color: #ffffff !important;
+        background-image: var(--bd-legend-image) !important;
+        background-repeat: no-repeat !important;
+        background-position: center center !important;
+        background-size: min(calc(100% - 24px), 1008px) auto !important;
+        border-bottom: 1px solid #dce3ec !important;
         z-index: 10000 !important;
         pointer-events: none !important;
     }
 
-    @media (max-width: 1200px) {
+    /* Op smalle schermen: twee kolommen, vier rijen. */
+    @media (max-width: 900px) {
         #app:has(.calendar-grid) {
-            --bd-legend-height: 88px;
+            --bd-legend-height: 132px;
+            --bd-legend-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22504%22%20height%3D%22128%22%20viewBox%3D%220%200%20504%20128%22%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22600%22%20fill%3D%22%23263449%22%3E%3Cg%20transform%3D%22translate%2814%208%29%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22%23fff%22%20stroke%3D%22%23a4afbd%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3ENormale%20urgentie%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%208%29%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7193f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EHoge%20urgentie%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2814%2038%29%22%3E%3Cpath%20d%3D%22M0%200%20H21%20V21%20Z%22%20fill%3D%22%23ffab37%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EIn%20productie%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%2038%29%22%3E%3Cpath%20d%3D%22M0%200%20H21%20V21%20Z%22%20fill%3D%22%23a4afbd%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EGepland%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2814%2068%29%22%3E%3Ctext%20x%3D%228%22%20y%3D%2216%22%20font-size%3D%2221%22%20font-weight%3D%22800%22%20fill%3D%22%23c62828%22%3E%21%3C%2Ftext%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EPlanning%20loopt%20uit%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%2068%29%22%3E%3Ctext%20x%3D%220%22%20y%3D%2216%22%20font-size%3D%2215%22%20font-weight%3D%22800%22%20fill%3D%22%232563eb%22%3E4%20dec%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%2216%22%3EGeen%20tijdsbuffer%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2814%2098%29%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22%23fff3c4%22%20stroke%3D%22%23d5b44c%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3ELaatste%20werkdag%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%2098%29%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%224%22%20fill%3D%22%23e2f5e5%22%20stroke%3D%22%2370bc88%22%2F%3E%3Cpath%20d%3D%22M12%202%20H19%20V9%20Z%22%20fill%3D%22%2322c78c%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2216%22%3EAfgerond%20%2F%20transport%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
         }
 
         #app:has(.calendar-grid)::before {
-            font-size: 14px !important;
+            background-size: min(calc(100% - 16px), 504px) auto !important;
         }
     }
 }
